@@ -6,6 +6,7 @@ Welcome to the Othello wiki!
 Choose a testing framework:
 --------
 - [Spock Testing](Spock-Testing)
+- [JUnit Testing](JUnit-Testing)
 
 Comparisons and Analysis
 --------
