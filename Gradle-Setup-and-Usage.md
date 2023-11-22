@@ -1,5 +1,7 @@
 *Written by Kyle Findlay*
 
+*Edits by Chris Fitzgerald*
+
 The first step to using the code given is to install Gradle if you do not already have it.
 
 *Note: for gradle to work you need Java JDK version 8 or higher, to check if you have java installed open a terminal and use the command `java -version`*
@@ -111,7 +113,7 @@ Select type of project to generate:
 Enter selection (default: basic) [1..4]
 ```
 
-The one you want to pick here is up to your project. For Othello we used `application` and chose `Java` or `Groovy` when prompted for languages.
+The one you want to pick here is up to your project. For Othello we used `application` and chose `Java` or `Groovy` when prompted for languages. You will then be asked "Generate multiple subprojects for application?", which you should pick "no".
 
 *Note: Gradle can be used for a whole host of other programming languages, not just Java, like C++, Groovy and Swift*
 
