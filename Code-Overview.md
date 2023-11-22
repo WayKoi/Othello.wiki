@@ -1,5 +1,3 @@
-# Code Overview
-
 *Written by Kyle Findlay*
 
 This code is a terminal implementation of the board game Othello, the rules of which can be found [Here](https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english).
