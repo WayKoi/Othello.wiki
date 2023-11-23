@@ -119,3 +119,4 @@ Then we can add the testing method and the method that provides the testing valu
 The `providePerameters()` method provides a stream of arguments that the `PlayMoveTest()` method can use over multiple tests. Each line of `Arguments.of()` will be provided to `PlayMoveTest()` on a new run through of that method, and each time `PlayMoveTest()` is run, it sets up the board before checking that the provided parameters, match the state of the board using the `assertEquals()` method.
 
 ## Testing Multiple Things in Order
+
