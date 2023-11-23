@@ -13,6 +13,8 @@ boolean mailServer.send(sender,recipient,cc,body)
 
 you can Mock the mailServer object, and define the return of the "mocked" mailServer.send based on the parameters received. 
 
+and then carry on with the rest of testing.
+
 ## Advantages of using mocking
 
 pro:
