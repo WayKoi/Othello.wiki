@@ -6,10 +6,12 @@ Mocking refers to the development of objects, which are a mock or clone of real 
 In unit testing, Mock are used when the program/function you try to test have a dependency on an external system, such as a database interaction ,or an external service. 
 
 for example, if we to test a function sendInvitation(MailServer mailServer), which draft the email and calls 
+
 ```
 boolean mailServer.send(sender,recipient,cc,body)
 ```
-you can Mock the ```mailServer``` object, and define the return of the "mocked" ```mailServer.send``` based on the parameters received. 
+
+you can Mock the mailServer object, and define the return of the "mocked" mailServer.send based on the parameters received. 
 
 ## Advantages of using mocking
 
