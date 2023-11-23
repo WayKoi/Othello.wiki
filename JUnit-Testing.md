@@ -43,4 +43,26 @@ tasks.named('test') {
 
 Now we can start writing tests for our own app. The app we will be writing tests for is a recreation of the board game _Othello_ that is run on the command line.
 
+We can start by writing some tests for the `Board.java` class. The first function we will look at is `ReplacePiece()`
+```
+public void ReplacePiece (Space type, int x, int y) {
+    if (x < 1 || x > BoardSize || y < 1 || y > BoardSize) { return; }
+    board[x][y] = type;
+}
+```
+
+This test will call `ReplacePiece()` then check to see if the piece was properly replaced:
+```
+    @Test
+    void ReplacePieceTest() {
+        Board board = new Board();
+
+        board.ReplacePiece(Space.White, 1, 1);
+        assertEquals(board.getPiece(1, 1), Space.White);
+    }
+```
+_Note: JUnit cares about access control and cannot access private methods or attributes._
+
+Gradle creates an HTML document based on our tests. The document can be located here: `app\build\reports\tests\test\index.html`
+
 ## Testing Multiple Things in Order
