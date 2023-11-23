@@ -35,7 +35,6 @@ testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 
 ## Basic Example
 
-### Stub
 
 The testing code mocks the board object, defines different returns for the board.CountSpaces function when Space.Black & Space.White is passed in.
 
