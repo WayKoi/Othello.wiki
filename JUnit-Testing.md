@@ -80,6 +80,12 @@ public void PlayMove (Move move) {
 }
 ``` 
 
-First lets add the required import statement
+We can use @ParameterizedTest to specify that our testing method can take parameters, and @ValueSource to give our testing method a list of values to test. First lets add the required import statements:
+```
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+```
+
+
 
 ## Testing Multiple Things in Order
