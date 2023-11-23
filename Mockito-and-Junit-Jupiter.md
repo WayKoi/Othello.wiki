@@ -33,3 +33,25 @@ testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
 testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 ```
 
+Basic Example
+```
+    @Test
+    public void testCalculateWinner () {
+        Board board = mock(Board.class);
+        when(board.CountSpaces(Space.Black)).thenReturn(1);
+        when(board.CountSpaces(Space.White)).thenReturn(2);
+
+        int white = board.CountSpaces(Space.White);
+        int black = board.CountSpaces(Space.Black);
+        
+        
+        if (white > black) {
+            Winner = Space.White;
+        } else if (black > white) {
+            Winner = Space.Black;
+        }
+
+        assertEquals( Space.Black, Winner);
+        
+    }
+```
