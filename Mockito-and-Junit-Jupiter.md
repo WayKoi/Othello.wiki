@@ -33,7 +33,10 @@ testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
 testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 ```
 
-Basic Example
+## Basic Example
+
+The testing code mocks the board object, defines different returns for the board.CountSpaces function when Space.Black & Space.White is passed in.
+
 ```
     @Test
     public void testCalculateWinner () {
