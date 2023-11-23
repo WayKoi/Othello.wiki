@@ -7,7 +7,7 @@ Welcome to the Othello wiki!
 
 - [Spock Testing](Spock-Testing)
 - [JUnit Testing](JUnit-Testing)
-- [JUnit Testing](JUnit-Testing)
+- [Mockito and Junit Jupiter](Mockito and Junit Jupiter)
 ### Comparisons and Analysis
 
 - placeholder text
