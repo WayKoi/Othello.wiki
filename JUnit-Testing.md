@@ -120,3 +120,49 @@ The `providePerameters()` method provides a stream of arguments that the `PlayMo
 
 ## Testing Multiple Things in Order
 
+In a lot of cases you would want to have multiple tests execute in the same order every time. JUnit's `@TestMethodOrder` Annotation lets you do that very easily.
+
+Lets create a new class to test the `Game.java` class:
+
+```
+import org.junit.jupiter.api.Order;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
+import static org.junit.jupiter.api.Assertions.*;
+
+@TestMethodOrder(OrderAnnotation.class)
+class GameTest {
+    Game game = new Game();
+
+    @Test
+    @Order(1)
+    void Setup() {
+        System.out.println("Enter Setup");
+        Pos pos = new Pos(3, 4);
+        System.out.println("Position to be placed is " + pos.toString());
+        game.PlacePiece(pos);
+        System.out.println("Exit Setup");
+    }
+
+}
+```
+
+This time we need to add the `@TestMethodOrder` annotation to the class and the `@Order` annotation to each method. So far we just have the setup method, which just makes a move that places a black piece at (3, 4) which flips the piece at (4, 4) to black.
+
+You'll notice that I am using a `System.out.println()` function in `Setup()`. This allows you to print out things that are happening and it is really useful for debugging what is wrong. It will appear in the HTML output that Gradle generates.
+
+After setting up the tests, lets make a test to save the board to a file:
+```
+    @Test
+    @Order(2)
+    void SaveToFileTest() {
+        assertTrue(game.SaveToFile("test.sav"));
+    }
+```
+This test is very simple since we already did all the setup in the `Setup()` method.
+
+Now lets test playing one of the possible positions:
+```
+
+```
