@@ -12,8 +12,9 @@ pro:
 1. requires less setup
 2. no cleanup. Since the updates are not made, you don't need to rollback the changes;
 3. no dependencies are required.
-4. isolated; Task will still pass, even if db fails; 
+4. isolated; Task will still pass, even if DB/service fails; 
 
 con:
-less confidence, as you are using a fake environment;
+1. less confidence, as you are using a fake environment;
+
 
