@@ -41,6 +41,6 @@ tasks.named('test') {
 
 ## Writing our own tests
 
-
+Now we can start writing tests for our own app. The app we will be writing tests for is a recreation of the board game _Othello_ that is run on the command line.
 
 ## Testing Multiple Things in Order
