@@ -21,5 +21,6 @@ con:
 1. Add the following code to the build.gradle file;
 ```
 testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
+testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 ```
 
