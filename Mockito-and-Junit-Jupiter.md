@@ -38,9 +38,10 @@ testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 The testing code mocks the board object, defines different returns for the board.CountSpaces function when Space.Black & Space.White is passed in.
 
 ```
+    
     @Test
     public void testCalculateWinner () {
-        Board board = mock(Board.class);
+        
         when(board.CountSpaces(Space.Black)).thenReturn(1);
         when(board.CountSpaces(Space.White)).thenReturn(2);
 
@@ -54,7 +55,7 @@ The testing code mocks the board object, defines different returns for the board
             Winner = Space.Black;
         }
 
-        assertEquals( Space.Black, Winner);
+        assertEquals( Space.White, Winner);
         
     }
 ```
