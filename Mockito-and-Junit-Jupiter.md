@@ -40,6 +40,10 @@ The testing code mocks the board object, defines different returns for the board
 
 ```
     
+    private Board board = new Board();
+
+    ...
+
     @Test
     public void testCalculateWinner () {
         board = mock(Board.class);
