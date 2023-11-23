@@ -23,7 +23,24 @@ class AppTest {
 }
 
 ```
+The `@Test` annotation before the method signature designates the method as a test. When methods are designated as tests, they can be run on the command line with `gradle test` or alongside other build operations during `gradle build`.
+
+As you can see, the first thing the testing method does is create an instance of the class it wishes to test. You can use the instance of the class under test to call methods and check their return values. This method checks that the return value from `classUnderTest.getGreeting()` is not null with the `assertNotNull()` method. If the first parameter is null, the `assertNotNull` will raise a test failure with the message given by the second parameter.
+
+***
+
+`gradle init` also generates a `build.gradle` file that specifies what needs to be done to build, run, and test your app. The following section of `build.gradle` is generated based on which testing framework was picked, so it instructs gradle to use JUnit for testing:
+
+```
+tasks.named('test') {
+    // Use JUnit Platform for unit tests.
+    useJUnitPlatform()
+}
+```
+***
 
 ## Writing our own tests
+
+
 
 ## Testing Multiple Things in Order
