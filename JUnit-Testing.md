@@ -133,7 +133,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(OrderAnnotation.class)
 class GameTest {
-    Game game = new Game();
+    private static Game game = new Game();
 
     @Test
     @Order(1)
@@ -164,5 +164,77 @@ This test is very simple since we already did all the setup in the `Setup()` met
 
 Now lets test playing one of the possible positions:
 ```
+@Test
+    @Order(3)
+    void PlayFirstPossibleMoveTest() {
+        System.out.println("\nPlay a move");
+        Space turn = game.CurrentTurn();
+        Pos pos = game.GetPossiblePositions().get(0);
 
+        System.out.println("Position to be placed is " + pos.toString());
+        game.PlacePiece(pos);
+
+        assertEquals(game.getBoardPiece(pos.X(), pos.Y()), turn);
+        System.out.println("Exit");
+    }
 ```
+For this test we only check that the one piece was placed, not check that the move was made correctly just to keep things simple.
+
+Next we can create a test to load the board from before we made the play:
+```
+    @Test
+    @Order(4)
+    void LoadBoardTest() {
+        game.LoadBoard("test.sav");
+        assertEquals(game.CurrentTurn(), Space.White);
+    }
+```
+
+Then we can check that the spaces were loaded to the correct state, using what we learned with `@ParameterizedTest`:
+```
+    @ParameterizedTest
+    @Order(5)
+    @MethodSource("providePerameters")
+    void LoadedBoardCorrectlyTest(int x, int y, Space space) {
+        assertEquals(game.getBoardPiece(x, y), space);
+    }
+
+    private static Stream<Arguments> providePerameters() {
+        return Stream.of(
+            Arguments.of(3, 4, Space.Black),
+            Arguments.of(4, 4, Space.Black),
+            Arguments.of(5, 4, Space.Black),
+            Arguments.of(4, 5, Space.Black),
+            Arguments.of(5, 5, Space.White)
+        );
+    }
+```
+
+Remember to add the imports for the previous test:
+```
+import java.util.ArrayList;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+```
+
+And finally we can remove the save file with a `cleanup()` method:
+```
+    @Test
+    @Order(6)
+    void cleanup() {
+        File file = new File("test.sav");
+        boolean success = file.delete();
+        if (success) {
+            System.out.println("\nDeleted the save file");
+        } else {
+            System.out.println("\nCouldn't Delete the save file");
+        }
+        assertTrue(success);
+    }
+```
+
+This class now tests saving and loading of games and even cleans up after itself! Don't forget to import `java.io.File;`. 
+
+That is it for the tutorial on JUnit!
