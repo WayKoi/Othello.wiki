@@ -80,12 +80,42 @@ public void PlayMove (Move move) {
 }
 ``` 
 
-We can use @ParameterizedTest to specify that our testing method can take parameters, and @ValueSource to give our testing method a list of values to test. First lets add the required import statements:
+We can use @ParameterizedTest to specify that our testing method can take parameters, and @MethodSource to give our testing method a stream of values to test. First lets add the required import statements:
 ```
+import java.util.ArrayList;
+import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 ```
+Then we can add the testing method and the method that provides the testing values:
+```
+    @ParameterizedTest
+    @MethodSource("providePerameters")
+    void PlayMoveTest(int x, int y, Space space) {
 
+        //perform a bunch of operations
+        Board board = new Board();
+        ArrayList<Pos> flips = new ArrayList<Pos>();
+        flips.add(new Pos(4, 4));
+        Move move = new Move(new Pos(4, 3), Space.Black, flips);
+        board.PlayMove(move);
 
+        //check that the operations are correct
+        assertEquals(board.getPiece(x, y), space);
+
+    }
+
+    private static Stream<Arguments> providePerameters() {
+        return Stream.of(
+            Arguments.of(4, 3, Space.Black),
+            Arguments.of(4, 4, Space.Black),
+            Arguments.of(4, 5, Space.Black),
+            Arguments.of(5, 4, Space.Black),
+            Arguments.of(5, 5, Space.White)
+        );
+    }
+```
+The `providePerameters()` method provides a stream of arguments that the `PlayMoveTest()` method can use over multiple tests. Each line of `Arguments.of()` will be provided to `PlayMoveTest()` on a new run through of that method, and each time `PlayMoveTest()` is run, it sets up the board before checking that the provided parameters, match the state of the board using the `assertEquals()` method.
 
 ## Testing Multiple Things in Order
