@@ -81,11 +81,9 @@ public class GameTest {
         // Create a real instance of the Board class and spy on it
         board = spy(new Board());
 
-        // Stubbing the behavior of CountSpaces method on the spy
         when(board.CountSpaces(Space.Black)).thenReturn(1);
         when(board.CountSpaces(Space.White)).thenReturn(2);
 
-        // Call the real method on the spy
         int white = board.CountSpaces(Space.White);
         int black = board.CountSpaces(Space.Black);
 
@@ -98,10 +96,8 @@ public class GameTest {
             winner = Space.None;
         }
 
-        // Verify or assert as needed
         assertEquals(Space.Black, winner);
 
-        // Optionally, you can also verify that certain methods were called on the spy
         verify(board, times(2)).CountSpaces(any());
     }
 ```
