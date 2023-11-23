@@ -17,4 +17,9 @@ pro:
 con:
 1. less confidence, as you are using a fake environment;
 
+## Setup
+1. Add the following code to the build.gradle file;
+```
+testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
+```
 
