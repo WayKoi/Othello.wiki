@@ -61,8 +61,25 @@ This test will call `ReplacePiece()` then check to see if the piece was properly
         assertEquals(board.getPiece(1, 1), Space.White);
     }
 ```
-_Note: JUnit cares about access control and cannot access private methods or attributes._
+_Note: JUnit cares about access control and cannot access private methods or attributes from other classes._
 
 Gradle creates an HTML document based on our tests. The document can be located here: `app\build\reports\tests\test\index.html`
+
+Now lets try testing the `PlayMove()` method multiple times with one function. Here's the `PlayMove()` method for reference:
+
+```
+public void PlayMove (Move move) {
+    board[move.Position.X()][move.Position.Y()] = move.Type();
+
+    if (move.Flips != null) {
+        for (Pos pos : move.Flips) {
+            Space colour = board[pos.X()][pos.Y()];
+            board[pos.X()][pos.Y()] = GetReverse(colour);
+        }
+    }
+}
+``` 
+
+First lets add the required import statement
 
 ## Testing Multiple Things in Order
