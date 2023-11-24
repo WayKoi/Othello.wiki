@@ -60,14 +60,14 @@ TestNG empowers developers to achieve parallel execution of test methods at vari
 
   ```xml
   <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-  <suite name="MyTestSuite">
+   <suite name="MyTestSuite">
     <test name="MyTest" parallel="methods">
       <classes>
         <class name="com.example.MyTestClass"/>
       </classes>
     </test>
-  </suite>
-
+   </suite>
+  ```
 
 
 # Advantages of TestNG over JUnit
@@ -113,24 +113,24 @@ These advantages collectively contribute to TestNG's popularity among Java devel
 Setup
 Open your build.gradle file and add the TestNG dependency:
 
-
-  '''dependencies {
+  ```
+  dependencies {
     testImplementation 'org.testng:testng:7.8.0'
   }
-
+  ```
 Run Tests with Gradle:
 
 Open a terminal, navigate to your project's root directory, and execute the following command:
-
-  '''gradle test
-
+  ```
+  gradle test
+  ```
 View TestNG Reports:
 
 After running tests, TestNG generates HTML reports in the build/reports/tests directory. Open the HTML file in a web browser to view detailed test results.
 
 Basic Example - BoardTest.java
 
-  '''java
+  ```java
   import org.testng.annotations.Test;
   import static org.testng.Assert.*;
   import java.util.ArrayList;
@@ -177,63 +177,77 @@ Basic Example - BoardTest.java
    Board board = new Board();
    ArrayList<Pos> flips = board.getFlips(Space.Black, 4, 4);
    }
-
+   ```
 ### Test Methods Explained
+
  **testReplacePiece**
+
  **Purpose**: Verifies that the replacePiece method sets the correct type of space at a specified position.
 
-S:
+Steps:
 
-Creates a Board instance.
-Calls replacePiece to replace a piece at a specific position with the color white.
-Asserts that the space at the specified position is white.
-testPlayMove
-Purpose: Verifies that the playMove method correctly plays a move on the board, updating the pieces and flipping the necessary ones.
+1. Creates a Board instance.
+2. Calls replacePiece to replace a piece at a specific position with the color white.
+3. Asserts that the space at the specified position is white.
+
+**testPlayMove**
+
+**Purpose**: Verifies that the playMove method correctly plays a move on the board, updating the pieces and flipping the necessary ones.
 
 Steps:
 
-Creates a Board instance.
-Defines a move (replace with a valid move).
-Calls playMove to play the move on the board.
-Asserts that the piece at the move position is the correct color.
-testGetPossibleMoves
-Purpose: Verifies that the getPossibleMoves method returns the expected possible moves for a given color on the board.
+1.Creates a Board instance.
+2. Defines a move (replace with a valid move).
+3. Calls playMove to play the move on the board.
+4. Asserts that the piece at the move position is the correct color.
+
+**testGetPossibleMoves**
+
+**Purpose**: Verifies that the getPossibleMoves method returns the expected possible moves for a given color on the board.
 
 Steps:
 
-Creates a Board instance.
-Calls getPossibleMoves for black pieces.
-Asserts the expected behavior based on the initial state of the board.
-testCountSpaces
-Purpose: Verifies that the countSpaces method correctly counts the number of spaces of a specified color on the board.
+1. Creates a Board instance.
+2. Calls getPossibleMoves for black pieces.
+3. Asserts the expected behavior based on the initial state of the board.
+
+**testCountSpaces**
+
+**Purpose**: Verifies that the countSpaces method correctly counts the number of spaces of a specified color on the board.
 
 Steps:
 
-Creates a Board instance.
-Calls countSpaces for white pieces.
-Asserts that the count matches the initial count of white spaces on the board.
-testGetReverse
-Purpose: Verifies that the getReverse method correctly reverses the color.
+1. Creates a Board instance.
+2. Calls countSpaces for white pieces.
+3. Asserts that the count matches the initial count of white spaces on the board.
+
+**testGetReverse**
+
+**Purpose**: Verifies that the getReverse method correctly reverses the color.
 
 Steps:
 
-Calls getReverse for black, white, and none.
-Asserts that the reversed colors are correct.
-testLookInDirection
-Purpose: Verifies that the lookInDirection method correctly identifies flips in a specific direction.
+1. Calls getReverse for black, white, and none.
+2. Asserts that the reversed colors are correct.
+
+**testLookInDirection**
+
+**Purpose:** Verifies that the lookInDirection method correctly identifies flips in a specific direction.
 
 Steps:
 
-Creates a Board instance.
-Calls lookInDirection for a specific direction.
-Asserts the expected behavior based on the initial state of the board.
-testGetFlips
-Purpose: Verifies that the getFlips method correctly identifies flips for a given move position.
+1. Creates a Board instance.
+2. Calls lookInDirection for a specific direction.
+3. Asserts the expected behavior based on the initial state of the board.
+
+**testGetFlips**
+
+**Purpose**: Verifies that the getFlips method correctly identifies flips for a given move position.
 
 Steps:
 
-Creates a Board instance.
-Calls `getFlips
+1. Creates a Board instance.
+2. Calls `getFlips`
 
 
 
