@@ -49,7 +49,8 @@ public Object[][] provideData() {
     {"Data2"},
     // More data
   };
-}
+ }
+
 
 ## 6. Parallel Execution:
 
