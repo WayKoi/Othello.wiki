@@ -17,6 +17,7 @@ TestNG is a powerful testing framework for Java, offering features beyond basic 
   public void smokeTest1() {
     // Smoke test code
   }
+
 ## 4. Listeners:
 - TestNG listeners allow customization and extension of TestNG's behavior.
 - Custom listeners can perform actions before or after test methods, suites, classes, etc.
@@ -30,6 +31,7 @@ public class CustomListener implements ITestListener {
   public void onTestSuccess(ITestResult result) {
     System.out.println("Test passed: " + result.getName());
   }
+
 ## 5. Data Providers:
 - TestNG supports data providers for data-driven testing.
 - Using `@DataProvider` annotation, you can supply data to test methods.
@@ -48,6 +50,7 @@ public Object[][] provideData() {
     // More data
   };
 }
+
 ## 6. Parallel Execution:
 
 TestNG empowers developers to achieve parallel execution of test methods at various levels—suite, test, class, or method. This parallelism is configured within the TestNG XML file.
