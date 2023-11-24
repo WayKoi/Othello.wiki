@@ -1,170 +1,177 @@
-## What is TestNG?
+What is TestNG?
+TestNG is a powerful testing framework for Java, offering features beyond basic test execution. Here are some key capabilities:
 
-TestNG is a powerful testing framework for Java, and it offers a variety of features 
-beyond basic test execution. Here are some additional features and capabilities 
-you can explore with TestNG:
+Annotations:
 
-1.Annotations:
-TestNG provides a rich set of annotations that allow you to control the flow of 
-your tests. Some commonly used annotations include @BeforeSuite, 
-@AfterSuite, @BeforeTest, @AfterTest, @BeforeClass, @AfterClass, 
-@BeforeMethod, and @AfterMethod. These annotations help in setting up and 
-tearing down test environments and provide flexibility in test execution.
+TestNG provides a rich set of annotations for controlling test flow.
+Commonly used annotations include @BeforeSuite, @AfterSuite, @BeforeTest, @AfterTest, @BeforeClass, @AfterClass, @BeforeMethod, and @AfterMethod.
+These annotations facilitate setting up and tearing down test environments, providing flexibility in test execution.
+Parameterization:
 
-2. Parameterization:
-TestNG supports parameterization of test methods, allowing you to run the same 
-test with different sets of data. You can use the @Parameters annotation to pass 
-parameters to your test methods.
+TestNG supports parameterization of test methods using @Parameters annotation, allowing the same test to run with different data sets.
+Groups:
 
-3.Groups:
-TestNG allows you to group your test methods using the @Test annotation's 
-groups attribute. This is useful for running specific sets of tests.
+Grouping of test methods is possible using the groups attribute of the @Test annotation, enabling the execution of specific sets of tests.
+java
+Copy code
 @Test(groups = "smoke")
 public void smokeTest1() {
- // Smoke test code
+   // Smoke test code
 }
-@Test(groups = "regression")
-public void regressionTest1() {
- // Regression test code
-}
+Listeners:
 
-4. Listeners: 
-TestNG listeners allow you to customize and extend TestNG's behavior. You can 
-create custom listeners to perform actions before or after test methods, suites, 
-classes, etc.
+TestNG listeners allow customization and extension of TestNG's behavior.
+Custom listeners can perform actions before or after test methods, suites, classes, etc.
+java
+Copy code
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+
 public class CustomListener implements ITestListener {
- @Override
- public void onTestSuccess(ITestResult result) {
- System.out.println("Test passed: " + result.getName());
- }
+   @Override
+   public void onTestSuccess(ITestResult result) {
+      System.out.println("Test passed: " + result.getName());
+   }
 }
-5. Data Providers: 
-TestNG supports the use of data providers, allowing you to supply data to test 
-methods. This is useful for data-driven testing.
+Data Providers:
+
+TestNG supports data providers for data-driven testing.
+Using @DataProvider annotation, you can supply data to test methods.
+java
+Copy code
 @Test(dataProvider = "myDataProvider")
 public void dataDrivenTest(String data) {
- System.out.println("Data-driven test with data: " + data);
+   System.out.println("Data-driven test with data: " + data);
 }
+
 @DataProvider(name = "myDataProvider")
 public Object[][] provideData() {
- return new Object[][] {
- {"Data1"},
- {"Data2"},
- // More data
- };
+   return new Object[][] {
+      {"Data1"},
+      {"Data2"},
+      // More data
+   };
 }
-6.. Parallel Execution:
-TestNG supports parallel execution of test methods, which can significantly 
-reduce the overall test execution time. You can configure parallel execution at 
-the suite, test, class, or method level in the TestNG XML file.
+Parallel Execution:
+
+TestNG supports parallel execution of test methods at the suite, test, class, or method level, configured in the TestNG XML file.
+xml
+Copy code
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="MyTestSuite">
- <test name="MyTest" parallel="methods">
- <classes>
- <class name="com.example.MyTestClass"/>
- </classes>
- </test>
+   <test name="MyTest" parallel="methods">
+      <classes>
+         <class name="com.example.MyTestClass"/>
+      </classes>
+   </test>
 </suite>
+Advantages of TestNG over JUnit
+TestNG annotations are easier to understand than JUnit.
+TestNG produces HTML reports and generates logs.
+No constraints like @BeforeClass and @AfterClass are present in JUnit.
+TestNG facilitates easy grouping of test cases, which is not possible in JUnit.
+Additional levels of setup/teardown with @Before/AfterSuite, @Before/AfterTest, and Before/AfterGroup.
+TestNG does not extend any class, allowing independence of test cases.
+Running test cases of a particular group is supported in TestNG.
+TestNG enables parallel execution of test cases, improving overall test execution time.
+Setup
+Open your build.gradle file and add the TestNG dependency:
 
+gradle
+Copy code
+dependencies {
+   testImplementation 'org.testng:testng:7.8.0'
+}
+Run Tests with Gradle:
 
-## Use Case
-In unit testing, Mock are used when the program/function you try to test have a dependency on an external system, such as a database interaction ,or an external service. 
+Open a terminal, navigate to your project's root directory, and execute the following command:
+bash
+Copy code
+gradle test
+View TestNG Reports:
 
-for example, if we to test a function sendInvitation(MailServer mailServer), which draft the email and calls 
+After running tests, TestNG generates HTML reports in the build/reports/tests directory. Open the HTML file in a web browser to view detailed test results.
+Basic Example - BoardTest.java
+java
+Copy code
+import org.testng.annotations.Test;
+import static org.testng.Assert.*;
+import java.util.ArrayList;
 
-```
-boolean mailServer.send(sender,recipient,cc,body)
-```
+public class BoardTest {
 
-you can Mock the mailServer object, and define the return of the "mocked" mailServer.send based on the parameters received. 
+   // ... (Previous test methods)
 
-and then carry on with the rest of testing.
+   @Test
+   public void testLookInDirection() {
+      // Arrange
+      Board board = new Board();
+      ArrayList<Pos> flips = new ArrayList<>();
 
-## Advantages of using mocking
+      // Act
+      board.lookInDirection(flips, Space.Black, Space.White, 4, 4, 1, 0);
 
-pro:
-1. requires less setup
-2. no cleanup. Since the updates are not made, you don't need to rollback the changes;
-3. no dependencies are required.
-4. isolated; Task will still pass, even if DB/service fails; 
+      // Additional assertions can be added based on the expected behavior
+   }
 
-con:
-1. less confidence, as you are using a fake environment;
+   @Test
+   public void testGetFlips() {
+      // Arrange
+      Board board = new Board();
 
-## Setup
-1. Add the following code to the build.gradle file;
-```
-testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
-testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
-```
+      // Act
+      ArrayList<Pos> flips = board.getFlips(Space.Black, 4, 4);
 
-## Basic Example
+      // Additional assertions can be added based on the expected behavior
+   }
+}
+Test Methods Explained
+testReplacePiece
+Purpose: Verifies that the replacePiece method sets the correct type of space at a specified position.
+Steps:
 
+Creates a Board instance.
+Calls replacePiece to replace a piece at a specific position with the color white.
+Asserts that the space at the specified position is white.
+testPlayMove
+Purpose: Verifies that the playMove method correctly plays a move on the board, updating the pieces and flipping the necessary ones.
+Steps:
 
-The testing code mocks the board object, defines different returns for the board.CountSpaces function when Space.Black & Space.White is passed in.
+Creates a Board instance.
+Defines a move (replace with a valid move).
+Calls playMove to play the move on the board.
+Asserts that the piece at the move position is the correct color.
+testGetPossibleMoves
+Purpose: Verifies that the getPossibleMoves method returns the expected possible moves for a given color on the board.
+Steps:
 
-```
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.mockito.junit.jupiter.MockitoExtension;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.when;
+Creates a Board instance.
+Calls getPossibleMoves for black pieces.
+Asserts the expected behavior based on the initial state of the board.
+testCountSpaces
+Purpose: Verifies that the countSpaces method correctly counts the number of spaces of a specified color on the board.
+Steps:
 
-import org.junit.jupiter.api.BeforeEach;
-@ExtendWith (MockitoExtension.class)
-public class GameTest {
+Creates a Board instance.
+Calls countSpaces for white pieces.
+Asserts that the count matches the initial count of white spaces on the board.
+testGetReverse
+Purpose: Verifies that the getReverse method correctly reverses the color.
+Steps:
 
-    
-    private Board board;
+Calls getReverse for black, white, and none.
+Asserts that the reversed colors are correct.
+testLookInDirection
+Purpose: Verifies that the lookInDirection method correctly identifies flips in a specific direction.
+Steps:
 
-    @Test
-    public void testCalculateWinner () {
-        board = mock(Board.class);
-        when(board.CountSpaces(Space.Black)).thenReturn(1);
-        when(board.CountSpaces(Space.White)).thenReturn(2);
+Creates a Board instance.
+Calls lookInDirection for a specific direction.
+Asserts the expected behavior based on the initial state of the board.
+testGetFlips
+Purpose: Verifies that the getFlips method correctly identifies flips for a given move position.
+Steps:
 
-        int white = board.CountSpaces(Space.White);
-        int black = board.CountSpaces(Space.Black);
-        
-        
-        if (white > black) {
-            Winner = Space.White;
-        } else if (black > white) {
-            Winner = Space.Black;
-        }
-
-        assertEquals( Space.Black, Winner);
-        
-    }
-```
-
-## Example of implementing the same test function using Spy
-
-```
-    @Test
-    public void testCalculateWinner() {
-        // Create a real instance of the Board class and spy on it
-        board = spy(new Board());
-
-        when(board.CountSpaces(Space.Black)).thenReturn(1);
-        when(board.CountSpaces(Space.White)).thenReturn(2);
-
-        int white = board.CountSpaces(Space.White);
-        int black = board.CountSpaces(Space.Black);
-
-        Space winner;
-        if (white > black) {
-            winner = Space.White;
-        } else if (black > white) {
-            winner = Space.Black;
-        } else {
-            winner = Space.None;
-        }
-
-        assertEquals(Space.Black, winner);
-
-        verify(board, times(2)).CountSpaces(any());
-    }
-```
+Creates a Board instance.
+Calls getFlips for a specific position.
+Asserts the expected behavior based on the initial state of the board.
