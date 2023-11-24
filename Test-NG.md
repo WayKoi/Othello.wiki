@@ -110,7 +110,8 @@ These advantages collectively contribute to TestNG's popularity among Java devel
 
 
 
-Setup
+**Setup**
+
 Open your build.gradle file and add the TestNG dependency:
 
   ```
@@ -128,7 +129,7 @@ View TestNG Reports:
 
 After running tests, TestNG generates HTML reports in the build/reports/tests directory. Open the HTML file in a web browser to view detailed test results.
 
-Basic Example - BoardTest.java
+### Basic Example - BoardTest.java
 
   ```java
   import org.testng.annotations.Test;
