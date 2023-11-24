@@ -16,17 +16,17 @@ We will begin by finding our build.gradle file from our directory and adding the
 
 
 Note: update your gradle or check to ensure your gradle version is 4.6 or later 
-   ` `Dependencies{``
-``// Use JUnit Jupiter for testing.``
-    ``testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'``
+ `Dependencies{`
+`// Use JUnit Jupiter for testing.`
+   `testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'`
 
 
-    ``testRuntimeOnly 'org.junit.platform:junit-platform-launcher'``
+    `testRuntimeOnly 'org.junit.platform:junit-platform-launcher'`
 
 
-    ``// This dependency is used by the application,you don’t have to add this if you want to use this tutorial for other program``
-    ``implementation 'com.google.guava:guava:32.1.1-jre'``
-``}``
+    `// This dependency is used by the application,you don’t have to add this if you want to use this tutorial for other program`
+    `implementation 'com.google.guava:guava:32.1.1-jre'`
+`}`
 
 
 
