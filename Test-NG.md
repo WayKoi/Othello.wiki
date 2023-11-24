@@ -128,39 +128,54 @@ View TestNG Reports:
 After running tests, TestNG generates HTML reports in the build/reports/tests directory. Open the HTML file in a web browser to view detailed test results.
 
 Basic Example - BoardTest.java
+
 java
-Copy code
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
 import java.util.ArrayList;
-
 public class BoardTest {
-
-  // ... (Previous test methods)
-
-  @Test
-  public void testLookInDirection() {
-    // Arrange
-    Board board = new Board();
-    ArrayList<Pos> flips = new ArrayList<>();
-
-    // Act
-    board.lookInDirection(flips, Space.Black, Space.White, 4, 4, 1, 0);
-
-    // Additional assertions can be added based on the expected behavior
-  }
-
-  @Test
-  public void testGetFlips() {
-    // Arrange
-    Board board = new Board();
-
-    // Act
-    ArrayList<Pos> flips = board.getFlips(Space.Black, 4, 4);
-
-    // Additional assertions can be added based on the expected behavior
-  }
-}
+ @Test
+ public void testReplacePiece() {
+ Board board = new Board();
+ board.replacePiece(Space.White, 3, 3);
+ assertEquals(board.getPieceAt(3, 3), Space.White);
+ }
+ @Test
+ public void testPlayMove() {
+ Board board = new Board();
+ Move move = new Move(new Pos(4, 4), Space.Black, null); 
+ board.playMove(move);
+ assertEquals(board.getPieceAt(4, 4), Space.Black);
+ }
+ @Test
+ public void testGetPossibleMoves() {
+ Board board = new Board();
+ ArrayList<Move> moves = board.getPossibleMoves(Space.Black);
+ }
+ @Test
+ public void testCountSpaces() {
+ Board board = new Board();
+ int count = board.countSpaces(Space.White);
+ assertEquals(count, 2); 
+ }
+ @Test
+ public void testGetReverse() {
+ assertEquals(Board.getReverse(Space.Black), Space.White);
+ assertEquals(Board.getReverse(Space.White), Space.Black);
+ assertEquals(Board.getReverse(Space.None), Space.None);
+ }
+ 
+ @Test
+ public void testLookInDirection() {
+ Board board = new Board();
+ ArrayList<Pos> flips = new ArrayList<>();
+ board.lookInDirection(flips, Space.Black, Space.White, 4, 4, 1, 0);
+ }
+ @Test
+ public void testGetFlips() {
+ Board board = new Board();
+ ArrayList<Pos> flips = board.getFlips(Space.Black, 4, 4);
+ }
 Test Methods Explained
 testReplacePiece
 Purpose: Verifies that the replacePiece method sets the correct type of space at a specified position.
