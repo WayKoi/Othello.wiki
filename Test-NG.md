@@ -22,34 +22,34 @@ TestNG is a powerful testing framework for Java, offering features beyond basic 
 - TestNG listeners allow customization and extension of TestNG's behavior.
 - Custom listeners can perform actions before or after test methods, suites, classes, etc.
 
-```java
-import org.testng.ITestListener;
-import org.testng.ITestResult;
+  ```java
+  import org.testng.ITestListener;
+  import org.testng.ITestResult;
 
-public class CustomListener implements ITestListener {
-  @Override
-  public void onTestSuccess(ITestResult result) {
-    System.out.println("Test passed: " + result.getName());
-  }
+  public class CustomListener implements ITestListener {
+    @Override
+    public void onTestSuccess(ITestResult result) {
+      System.out.println("Test passed: " + result.getName());
+    }
 
 ## 5. Data Providers:
 - TestNG supports data providers for data-driven testing.
 - Using `@DataProvider` annotation, you can supply data to test methods.
 
-```java
-@Test(dataProvider = "myDataProvider")
-public void dataDrivenTest(String data) {
-  System.out.println("Data-driven test with data: " + data);
-}
+  ```java
+  @Test(dataProvider = "myDataProvider")
+  public void dataDrivenTest(String data) {
+    System.out.println("Data-driven test with data: " + data);
+  }
 
-@DataProvider(name = "myDataProvider")
-public Object[][] provideData() {
-  return new Object[][] {
-    {"Data1"},
-    {"Data2"},
-    // More data
-  };
- }
+  @DataProvider(name = "myDataProvider")
+  public Object[][] provideData() {
+    return new Object[][] {
+      {"Data1"},
+      {"Data2"},
+      // More data
+    };
+   }
 
 
 ## 6. Parallel Execution:
@@ -58,15 +58,15 @@ TestNG empowers developers to achieve parallel execution of test methods at vari
 
 ### Example 1:
 
-```xml
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="MyTestSuite">
-  <test name="MyTest" parallel="methods">
-    <classes>
-      <class name="com.example.MyTestClass"/>
-    </classes>
-  </test>
-</suite>
+  ```xml
+  <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+  <suite name="MyTestSuite">
+    <test name="MyTest" parallel="methods">
+      <classes>
+        <class name="com.example.MyTestClass"/>
+      </classes>
+    </test>
+  </suite>
 
 
 
@@ -113,75 +113,76 @@ These advantages collectively contribute to TestNG's popularity among Java devel
 Setup
 Open your build.gradle file and add the TestNG dependency:
 
-gradle
-Copy code
-dependencies {
-  testImplementation 'org.testng:testng:7.8.0'
-}
+
+  '''dependencies {
+    testImplementation 'org.testng:testng:7.8.0'
+  }
+
 Run Tests with Gradle:
 
 Open a terminal, navigate to your project's root directory, and execute the following command:
-bash
-Copy code
-gradle test
+
+  '''gradle test
+
 View TestNG Reports:
 
 After running tests, TestNG generates HTML reports in the build/reports/tests directory. Open the HTML file in a web browser to view detailed test results.
 
 Basic Example - BoardTest.java
 
-java
-import org.testng.annotations.Test;
-import static org.testng.Assert.*;
-import java.util.ArrayList;
-public class BoardTest {
- @Test
- public void testReplacePiece() {
- Board board = new Board();
- board.replacePiece(Space.White, 3, 3);
- assertEquals(board.getPieceAt(3, 3), Space.White);
- }
- @Test
- public void testPlayMove() {
- Board board = new Board();
- Move move = new Move(new Pos(4, 4), Space.Black, null); 
- board.playMove(move);
- assertEquals(board.getPieceAt(4, 4), Space.Black);
- }
- @Test
- public void testGetPossibleMoves() {
- Board board = new Board();
- ArrayList<Move> moves = board.getPossibleMoves(Space.Black);
- }
- @Test
- public void testCountSpaces() {
- Board board = new Board();
- int count = board.countSpaces(Space.White);
- assertEquals(count, 2); 
- }
- @Test
- public void testGetReverse() {
- assertEquals(Board.getReverse(Space.Black), Space.White);
- assertEquals(Board.getReverse(Space.White), Space.Black);
- assertEquals(Board.getReverse(Space.None), Space.None);
- }
+  '''java
+  import org.testng.annotations.Test;
+  import static org.testng.Assert.*;
+  import java.util.ArrayList;
+  public class BoardTest {
+   @Test
+   public void testReplacePiece() {
+   Board board = new Board();
+   board.replacePiece(Space.White, 3, 3);
+   assertEquals(board.getPieceAt(3, 3), Space.White);
+   }
+   @Test
+   public void testPlayMove() {
+   Board board = new Board();
+   Move move = new Move(new Pos(4, 4), Space.Black, null); 
+   board.playMove(move);
+   assertEquals(board.getPieceAt(4, 4), Space.Black);
+   }
+   @Test
+   public void testGetPossibleMoves() {
+   Board board = new Board();
+   ArrayList<Move> moves = board.getPossibleMoves(Space.Black);
+   }
+   @Test
+   public void testCountSpaces() {
+   Board board = new Board();
+   int count = board.countSpaces(Space.White);
+   assertEquals(count, 2); 
+   }
+   @Test
+   public void testGetReverse() {
+   assertEquals(Board.getReverse(Space.Black), Space.White);
+   assertEquals(Board.getReverse(Space.White), Space.Black);
+   assertEquals(Board.getReverse(Space.None), Space.None);
+   }
  
- @Test
- public void testLookInDirection() {
- Board board = new Board();
- ArrayList<Pos> flips = new ArrayList<>();
- board.lookInDirection(flips, Space.Black, Space.White, 4, 4, 1, 0);
- }
- @Test
- public void testGetFlips() {
- Board board = new Board();
- ArrayList<Pos> flips = board.getFlips(Space.Black, 4, 4);
- }
-Test Methods Explained
-testReplacePiece
-Purpose: Verifies that the replacePiece method sets the correct type of space at a specified position.
+   @Test
+   public void testLookInDirection() {
+   Board board = new Board();
+   ArrayList<Pos> flips = new ArrayList<>();
+   board.lookInDirection(flips, Space.Black, Space.White, 4, 4, 1, 0);
+   }
+   @Test
+   public void testGetFlips() {
+   Board board = new Board();
+   ArrayList<Pos> flips = board.getFlips(Space.Black, 4, 4);
+   }
 
-Steps:
+### Test Methods Explained
+ **testReplacePiece**
+ **Purpose**: Verifies that the replacePiece method sets the correct type of space at a specified position.
+
+S:
 
 Creates a Board instance.
 Calls replacePiece to replace a piece at a specific position with the color white.
