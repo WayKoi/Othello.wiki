@@ -8,7 +8,7 @@ Let's start off by looking at the basic functionality of Spock.
 
 When choosing Spock when using `gradle init` grants this starting file:
 
-```java
+```groovy
 import spock.lang.Specification
 
 class AppTest extends Specification {
