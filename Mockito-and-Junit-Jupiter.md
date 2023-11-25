@@ -94,21 +94,24 @@ public class GameTest {
     }
 ```
 
-## Steps (mock)
+## Steps (spy)
 
 1. import
 ```
-        import static org.mockito.Mockito.mock;
-        import static org.mockito.Mockito.when;
+        import static org.mockito.Mockito.spy;
+		import static org.mockito.Mockito.times;
+        import static org.mockito.Mockito.verify;
 ```
 2. create any object, and uses it to create spy.
 ```
         ArrayList<Pos> positions = new ArrayList<Pos>();
-        ArrayList<Pos> spyList =   spy(positions);
+        ArrayList<Pos> spyList = spy(positions);
 ```
 3. uses the new "spyList" in place of "position"
 ```
-        spyList.add(new Pos(move.Position));
+        for (Move move : game.possible) {
+            spyList.add(new Pos(move.Position));
+        }
 ```
 4. verify how many times the function is called
 ```
@@ -119,7 +122,7 @@ public class GameTest {
 
 ```
     @Test
-    public void GetPossiblePositions () {
+    public void testGetPossiblePositions () {
         ArrayList<Pos> positions = new ArrayList<Pos>();
         ArrayList<Pos> spyList = spy(positions);
 
@@ -127,7 +130,8 @@ public class GameTest {
             spyList.add(new Pos(move.Position));
         }
         
-
+        
         verify(spyList, times(4)).add(any());
+        
     }
 ```
