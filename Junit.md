@@ -26,17 +26,6 @@ Note: update your gradle or check to ensure your gradle version is 8 or later
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 * Let’s evaluate Junit
 
 Junit is a free open source framework so it’s free and can be used by anyone, the public website has all the information we need for understanding and learning Junit, It integrates seamlessly into build systems like Gradle and Maven(we used Gradle for this tutorial). It’s easy to use annotations* such as @test, @beforeeach @aftereach @ afterall @beforeall makes it easy to write tests. Junit5 allows for meta-annotations which makes it easier for developers to compose their composed annotations and use it throughout their tests saving them time and makes it readable.
