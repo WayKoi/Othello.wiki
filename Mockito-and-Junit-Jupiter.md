@@ -35,16 +35,21 @@ testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 
 ## Steps (mock)
 
-1. create a mock class
+1. import
+```
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+```
+2. create a mock class
 ```
         board = mock(Board.class);
 ```
-2. stub the class method to return the expected result
+3. stub the class method to return the expected result
 ```
         when(board.CountSpaces(Space.Black)).thenReturn(1);
         when(board.CountSpaces(Space.White)).thenReturn(2);
 ```
-3. call function using the mock class
+4. call function using the mock class
 ```
         int white = board.CountSpaces(Space.White);
 ```
@@ -89,6 +94,7 @@ public class GameTest {
     }
 ```
 
+Steps Spy
 ## Example of implementing the same test function using Spy
 
 ```
