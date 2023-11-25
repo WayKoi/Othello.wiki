@@ -16,24 +16,16 @@ We will begin by finding our build.gradle file from our directory and adding the
  The second step would be to add dependencies on your build.gradle file again simply copy paste the following to your build.gradle file. Note: you don’t have to use implementation 'com.google.guava:guava:32.1.1-jre' For other projects as this is relevant to only the othello program we use in this tutorial.
 
 
-Note: update your gradle or check to ensure your gradle version is 4.6 or later 
+Note: update your gradle or check to ensure your gradle version is 8 or later 
 
- `Dependencies{`
-`// Use JUnit Jupiter for testing.`
-   `testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'`
 
+ `   // Use JUnit Jupiter for testing.`
+    `testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'`
 
     `testRuntimeOnly 'org.junit.platform:junit-platform-launcher'`
 
 
-    `// This dependency is used by the application,you don’t have to add this if you want to use this tutorial for other program`
-    `implementation 'com.google.guava:guava:32.1.1-jre'`
-`}`
 
-
-
-
-Now, that we have done this let’s build few tests
 
 
 
