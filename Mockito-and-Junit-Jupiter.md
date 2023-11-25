@@ -75,21 +75,21 @@ public class GameTest {
 
     @Test
     public void testCalculateWinner () {
-        board = mock(Board.class);
-        when(board.CountSpaces(Space.Black)).thenReturn(1);
-        when(board.CountSpaces(Space.White)).thenReturn(2);
+        game.board = mock(Board.class);
+        when(game.board.CountSpaces(Space.Black)).thenReturn(1);
+        when(game.board.CountSpaces(Space.White)).thenReturn(2);
 
-        int white = board.CountSpaces(Space.White);
-        int black = board.CountSpaces(Space.Black);
+        int white = game.board.CountSpaces(Space.White);
+        int black = game.board.CountSpaces(Space.Black);
         
         
         if (white > black) {
-            Winner = Space.White;
+            game.Winner = Space.White;
         } else if (black > white) {
-            Winner = Space.Black;
+            game.Winner = Space.Black;
         }
 
-        assertEquals( Space.Black, Winner);
+        assertEquals( Space.White, game.Winner);
         
     }
 ```
