@@ -1,5 +1,5 @@
-# Junit testing
-``
+* unit testing
+
 Junit is an open source framework used for unit testing in Java. It is the most common tool used for Java Unit testing. Unit testing in short, is a form of whitebox testing used for testing the internal code of the program. It focuses on the paths of the code and is used to test each method or class.
 
 In this tutorial we will be using the Gradle build system.
@@ -43,7 +43,7 @@ Now, that we have done this let’s build few tests
 
 
 
-Let’s evaluate Junit
+* Let’s evaluate Junit
 
 Junit is a free open source framework so it’s free and can be used by anyone, the public website has all the information we need for understanding and learning Junit, It integrates seamlessly into build systems like Gradle and Maven(we used Gradle for this tutorial). It’s easy to use annotations* such as @test, @beforeeach @aftereach @ afterall @beforeall makes it easy to write tests. Junit5 allows for meta-annotations which makes it easier for developers to compose their composed annotations and use it throughout their tests saving them time and makes it readable.
 
