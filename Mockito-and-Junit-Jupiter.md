@@ -94,34 +94,40 @@ public class GameTest {
     }
 ```
 
-## Steps Spy
+## Steps (mock)
 
+1. import
+```
+        import static org.mockito.Mockito.mock;
+        import static org.mockito.Mockito.when;
+```
+2. create any object, and uses it to create spy.
+```
+        ArrayList<Pos> positions = new ArrayList<Pos>();
+        ArrayList<Pos> spyList =   spy(positions);
+```
+3. uses the new "spyList" in place of "position"
+```
+        spyList.add(new Pos(move.Position));
+```
+4. verify how many times the function is called
+```
+        verify(spyList, times(4)).add(any());
+```
 
-## Example of implementing the same test function using Spy
+## Basic Example (Spy)
 
 ```
     @Test
-    public void testCalculateWinner() {
-        // Create a real instance of the Board class and spy on it
-        board = spy(new Board());
+    public void GetPossiblePositions () {
+        ArrayList<Pos> positions = new ArrayList<Pos>();
+        ArrayList<Pos> spyList = spy(positions);
 
-        when(board.CountSpaces(Space.Black)).thenReturn(1);
-        when(board.CountSpaces(Space.White)).thenReturn(2);
-
-        int white = board.CountSpaces(Space.White);
-        int black = board.CountSpaces(Space.Black);
-
-        Space winner;
-        if (white > black) {
-            winner = Space.White;
-        } else if (black > white) {
-            winner = Space.Black;
-        } else {
-            winner = Space.None;
+        for (Move move : game.possible) {
+            spyList.add(new Pos(move.Position));
         }
+        
 
-        assertEquals(Space.Black, winner);
-
-        verify(board, times(2)).CountSpaces(any());
+        verify(spyList, times(4)).add(any());
     }
 ```
