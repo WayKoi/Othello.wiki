@@ -60,19 +60,6 @@ import static org.mockito.Mockito.when;
 The testing code mocks the board object, defines different returns for the board.CountSpaces function when Space.Black & Space.White is passed in.
 
 ```
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.mockito.junit.jupiter.MockitoExtension;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.when;
-
-import org.junit.jupiter.api.BeforeEach;
-@ExtendWith (MockitoExtension.class)
-public class GameTest {
-
-    
-    private Board board;
-
     @Test
     public void testCalculateWinner () {
         game.board = mock(Board.class);
