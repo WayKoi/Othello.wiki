@@ -33,7 +33,23 @@ testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
 testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
 ```
 
-## Basic Example
+## Steps (mock)
+
+1. create a mock class
+```
+        board = mock(Board.class);
+```
+2. stub the class method to return the expected result
+```
+        when(board.CountSpaces(Space.Black)).thenReturn(1);
+        when(board.CountSpaces(Space.White)).thenReturn(2);
+```
+3. call function using the mock class
+```
+        int white = board.CountSpaces(Space.White);
+```
+
+## Basic Example (mock)
 
 
 The testing code mocks the board object, defines different returns for the board.CountSpaces function when Space.Black & Space.White is passed in.
