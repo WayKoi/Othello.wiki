@@ -94,7 +94,9 @@ public class GameTest {
     }
 ```
 
-Steps Spy
+## Steps Spy
+
+
 ## Example of implementing the same test function using Spy
 
 ```
