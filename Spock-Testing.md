@@ -8,7 +8,7 @@ Let's start off by looking at the basic functionality of Spock.
 
 When choosing Spock when using `gradle init` grants this starting file:
 
-```
+```java
 import spock.lang.Specification
 
 class AppTest extends Specification {
@@ -41,7 +41,7 @@ Now let's take a look at the test Gradle starts us with. Spock uses a `setup`, `
 To start we will look at `Board.java` and write some basic tests.
 
 The first function I will look at is `ReplacePiece`
-```
+```java
 public void ReplacePiece (Space type, int x, int y) {
     if (x < 1 || x > BoardSize || y < 1 || y > BoardSize) { return; }
     board[x][y] = type;
@@ -50,7 +50,7 @@ public void ReplacePiece (Space type, int x, int y) {
 
 Let's write a basic test to see if this function does what it is supposed to do
 
-```
+```java
 def "Replace a piece on the board"() {
     setup:
     def board = new Board()
@@ -72,7 +72,7 @@ To view the results of our tests Gradle creates an HTML document based on our te
 
 Now let's write something to test the `PlayMove` method
 
-```
+```java
 public void PlayMove (Move move) {
     board[move.Position.X()][move.Position.Y()] = move.Type();
 
@@ -85,7 +85,7 @@ public void PlayMove (Move move) {
 }
 ```
 
-```
+```java
 def "Play a move"() {
     setup:
     def board = new Board()
@@ -129,7 +129,7 @@ For this next segment of the Tutorial we will be looking at `Game.java`
 
 We will start by making a new groovy script and setting up a couple of things.
 
-```
+```java
 import spock.lang.Stepwise
 import spock.lang.Shared
 
@@ -159,7 +159,7 @@ You'll notice that I am using a `println` function in the setup. This allows you
 
 Now we will make a test to save this board to a file.
 
-```
+```java
 def "Save to file"() {
     expect:
     game.SaveToFile("test.sav")
@@ -170,7 +170,7 @@ The test is very simple because we already setup the game in `setupSpec`.
 
 Next we will make a test to play another move to change the board.
 
-```
+```java
 def "Play a move"() {
     setup:
     println "\nPlay a move"
@@ -190,7 +190,7 @@ For this test we will only check that the one piece was placed, not check that t
 
 Next we will create a test to load the board that we saved in the first test case.
 
-```
+```java
 def "Load a board"() {
     expect:
     game.LoadBoard("test.sav")
@@ -200,7 +200,7 @@ def "Load a board"() {
 
 And we will test if the spaces on the board are correct.
 
-```
+```java
 def "Board loaded Correctly"() {
     expect:
     game.board.board[x][y] == space
@@ -214,7 +214,7 @@ def "Board loaded Correctly"() {
 
 Finally we will remove the save file produced using a `cleanupSpec`. Like before if you want the cleanup to run after every test you can use `cleanup` instead of `cleanupSpec`
 
-```
+```java
 def cleanupSpec () {
     def file = new File("test.sav")
     if (file.delete()) {
