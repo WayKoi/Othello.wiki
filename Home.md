@@ -11,4 +11,4 @@ Welcome to the Othello wiki!
 - [Test NG](Test-NG)
 ### Comparisons and Analysis
 
-- placeholder text
+ - [Conclusion‐ What should you pick?](https://github.com/WayKoi/Othello/wiki/Conclusion%E2%80%90-What-should-you-pick%3F)
