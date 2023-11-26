@@ -8,11 +8,19 @@ In unit testing, Mock are used when the program/function you try to test have a 
 for example, if we to test a function sendInvitation(MailServer mailServer), which draft the email and calls 
 
 ```
-boolean mailServer.send(sender,recipient,cc,body)
+class mailServer {
+public boolean send(sender,recipient,cc,body){
+
+}
+}
 ```
 
 you can Mock the mailServer object, and define the return of the "mocked" mailServer.send based on the parameters received. 
 
+```
+        mailServer  mailServer = mock(mailServer .class);
+        when(mailServer.send(any())).thenReturn(true);
+```
 and then carry on with the rest of testing.
 
 ## Advantages of using mocking
