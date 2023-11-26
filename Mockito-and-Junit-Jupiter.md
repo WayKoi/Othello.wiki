@@ -22,7 +22,8 @@ you can Mock the mailServer object, and define the return of the "mocked" mailSe
         mailServer  mailServer = mock(mailServer .class);
         when(mailServer.sendInvitation(any())).thenReturn(true);
         
-        
+        mailSucceed = mailServer.sendInvitation('asdf@gmail.com');
+        assertEquals( true, mailSucceed);
 ```
 and then carry on with the rest of testing.
 
