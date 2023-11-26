@@ -2,7 +2,7 @@ The decision is based on your preferences as well as the particular requirements
 
 Conventional unit testing may be successfully completed with JUnit, which has a sizable community and ecosystem.
 
-Projects needing complex configuration and concurrent test execution are a good fit for TestNG.
+Projects needing complex configuration and concurrent test execution are a good fit for TestNG or JUnit.
 
 If you enjoy a more creative and readable syntax, Spock is a great choice, especially if you're familiar with Groovy.
 
