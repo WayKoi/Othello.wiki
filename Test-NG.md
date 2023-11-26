@@ -82,27 +82,20 @@ JUnit: Limited support for parallel test execution, often requiring additional c
 ## 2. Flexible Test Configuration
 
 TestNG: Offers flexible configuration through annotations and XML, allowing for easy customization.
-JUnit: Configuration is primarily annotation-based, with ewer options for customization
+JUnit: Configuration is primarily annotation-based, with fewer options for customization
 
-## 3. Parameterization:
 
-TestNG: Built-in support for parameterization, facilitating data-driven testing.
-JUnit: Parameterization is possible but may require external libraries or custom implementations.
-
-## 4. Grouping of Tests::
+## 3. Grouping of Tests::
 
 TestNG: Allows grouping of tests for selective execution.
 JUnit: Grouping is possible but may not be as straightforward as in TestNG.
 
-## 5. Additional Setup/Teardown Levels:
+## 4. Additional Setup/Teardown Levels:
 
 TestNG introduces additional levels of setup and teardown with annotations like `@BeforeSuite`, `@AfterSuite`, `@BeforeTest`, `@AfterTest`, `@BeforeGroup`, and `@AfterGroup`. This granularity provides more control over the test environment.
 
-## 6. Independence of Test Cases:
 
-In TestNG, test cases are not required to extend any specific class, promoting independence. This design choice allows for a cleaner and more modular test code structure.
-
-These advantages collectively contribute to TestNG's popularity among Java developers for writing efficient, organized, and easily maintainable test suites.
+These advantages collectively contribute to TestNG's popularity among Java developers for writing efficient, organized, and easily maintainable test suites. But TestNG and Junit are almost similar than testing with Spock.
 
 
 
