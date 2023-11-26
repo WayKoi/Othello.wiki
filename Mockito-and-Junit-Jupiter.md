@@ -98,7 +98,7 @@ The testing code mocks the board object, defines different returns for the board
 1. import
 ```
         import static org.mockito.Mockito.spy;
-		import static org.mockito.Mockito.times;
+	import static org.mockito.Mockito.times;
         import static org.mockito.Mockito.verify;
 ```
 2. create any object, and uses it to create spy.
