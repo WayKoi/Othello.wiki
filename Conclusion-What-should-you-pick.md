@@ -9,3 +9,6 @@ If you enjoy a more creative and readable syntax, Spock is a great choice, espec
 When it comes to mocking, Mockito is the preferred option, particularly when paired with other testing frameworks.
 
 Depending on your testing requirements, combining these frameworks may be the best course of action in many situations. For instance, employing Mockito or Spock for behavior verification and mocking, and JUnit or TestNG for test structure and execution.
+
+To make it easier here's a table that describes some key differences between each of these frameworks.
+![image](https://github.com/WayKoi/Othello/assets/64666409/af3aac37-16b0-45fb-b655-79275e6d905a)
