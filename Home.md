@@ -11,5 +11,5 @@ Welcome to the Othello wiki!
 - [Test NG](Test-NG)
 ### Comparisons and Analysis
 
- - [Conclusion‐ What should you pick?](Conclusion-What-should-you-pick-?)
+ - [Conclusion‐ What should you pick?](What-should-you-pick)
  - [Additional Resources](Additional-Resources)
